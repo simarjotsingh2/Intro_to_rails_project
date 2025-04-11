@@ -1,0 +1,13 @@
+<h1><%= @user.name %></h1>
+<p>Email: <%= @user.email %></p>
+
+<h2>Reviews by <%= @user.name %></h2>
+<ul>
+  <% @user.reviews.each do |review| %>
+    <li>
+      <strong>Book:</strong> <%= review.book.title %> <br>
+      <strong>Rating:</strong> <%= review.rating %> ⭐<br>
+      <strong>Review:</strong> <%= review.content %>
+    </li>
+  <% end %>
+</ul>

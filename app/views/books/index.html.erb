@@ -1,0 +1,71 @@
+<div class="container my-4">
+  <h1 class="text-center mb-4">📚 Book Collection</h1>
+
+  <div class="row">
+    <div class="col-md-6">
+      <%= form_tag root_path, method: :get, class: "d-flex" do %>
+        <%= text_field_tag :query, params[:query], placeholder: "Search books...", class: "form-control me-2" %>
+        <%= submit_tag "Search", class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+
+  <table class="table table-striped table-bordered mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Pages</th>
+        <th>Published</th>
+        <th>More</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @books.each do |book| %>
+        <tr>
+          <td><strong><%= book.title %></strong></td>
+          <td>
+            <%= book.author.presence || content_tag(:span, "No Author Available", class: "text-muted") %>
+          </td>
+          <td><%= book.number_of_pages || "N/A" %></td>
+          <td><%= book.published_date || "Unknown" %></td>
+          <td><%= link_to "View", book_path(book), class: "btn btn-sm btn-info" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class="text-center">
+    <%= paginate @books, theme: "bootstrap4" %>
+  </div>
+
+  <h2 class="text-center mt-5">📖 Book Grid View</h2>
+
+  <div class="row mt-3">
+    <% @books.each do |book| %>
+      <div class="col-md-3 col-sm-6">
+        <div class="card shadow-lg mb-4">
+          <% if book.cover_url.present? %>
+            <img src="<%= book.cover_url %>" class="card-img-top" alt="<%= book.title %>">
+          <% else %>
+            <img src="https://via.placeholder.com/150" class="card-img-top" alt="No Cover">
+          <% end %>
+          <div class="card-body">
+            <h5 class="card-title"><%= book.title %></h5>
+            <p class="card-text">
+              <strong>Author:</strong>
+              <% if book.respond_to?(:authors) && book.authors.any? %>
+                <%= book.authors.map(&:name).join(", ") %>
+              <% else %>
+                <span class="text-muted">No Author Available</span>
+              <% end %>
+            </p>
+            <p class="card-text"><strong>Pages:</strong> <%= book.number_of_pages || "N/A" %></p>
+            <p class="card-text"><strong>Published:</strong> <%= book.published_date || "Unknown" %></p>
+            <%= link_to "View Details", book_path(book), class: "btn btn-primary btn-sm" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

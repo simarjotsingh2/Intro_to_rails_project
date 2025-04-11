@@ -1,0 +1,33 @@
+<div class="container my-5">
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h1 class="fw-bold mb-3"><%= @book.title %></h1>
+      <p><strong>Author:</strong> <%= @book.author %></p>
+      <p><strong>Pages:</strong> <%= @book.number_of_pages || "N/A" %></p>
+      <p><strong>Published Date:</strong> <%= @book.published_date || "Unknown" %></p>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow">
+        <% if @book.cover_url.present? %>
+          <img src="<%= @book.cover_url %>" class="card-img-top" alt="<%= @book.title %>">
+        <% else %>
+          <img src="https://via.placeholder.com/150" class="card-img-top" alt="No Cover Available">
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mt-5 mb-3">📖 Reviews</h2>
+  <ul class="list-group">
+    <% @book.reviews.each do |review| %>
+      <li class="list-group-item">
+        <p>
+          <strong>Rating:</strong> <%= review.rating %> ⭐
+          - <%= review.content %>
+          (<em><%= review.reviewer_name %></em>)
+        </p>
+      </li>
+    <% end %>
+  </ul>
+</div>

@@ -1,0 +1,18 @@
+                                            Table "public.books"
+     Column     |              Type              | Collation | Nullable |              Default              
+----------------+--------------------------------+-----------+----------+-----------------------------------
+ id             | bigint                         |           | not null | nextval('books_id_seq'::regclass)
+ title          | character varying              |           |          | 
+ author         | character varying              |           |          | 
+ pages          | integer                        |           |          | 
+ published_date | character varying              |           |          | 
+ isbn           | character varying              |           |          | 
+ cover_url      | character varying              |           |          | 
+ created_at     | timestamp(6) without time zone |           | not null | 
+ updated_at     | timestamp(6) without time zone |           | not null | 
+Indexes:
+    "books_pkey" PRIMARY KEY, btree (id)
+Referenced by:
+    TABLE "reviews" CONSTRAINT "fk_rails_924a0b30ca" FOREIGN KEY (book_id) REFERENCES books(id)
+    TABLE "book_authors" CONSTRAINT "fk_rails_b23f3934c1" FOREIGN KEY (book_id) REFERENCES books(id)
+
